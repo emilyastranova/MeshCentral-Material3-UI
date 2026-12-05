@@ -105,3 +105,7 @@ The theme targets class names and IDs in MeshCentral's `default3` and `login2`
 templates, which can change between releases. Before you upgrade, bump the
 image tag in `dev/docker-compose.yml`. Then check the device list, a device
 page, a dialog and the sign-in page in the preview.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
