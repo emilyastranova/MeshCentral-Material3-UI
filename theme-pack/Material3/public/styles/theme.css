@@ -1910,7 +1910,19 @@ a:focus-visible,
 
 .deviceBarIcon .j1, .deviceBarIcon .j2, .deviceBarIcon .j3, .deviceBarIcon .j4,
 .deviceBarIcon .j5, .deviceBarIcon .j6, .deviceBarIcon .j7, .deviceBarIcon .j8 {
-	margin: 0 8px 0 4px;
+	flex: none;
+	width: 20px !important;
+	height: 20px !important;
+	margin: 0 8px 0 4px !important;
+}
+
+.deviceBarIcon {
+	width: auto !important;
+}
+
+/* Online devices: primary icon; offline stays neutral */
+.deviceBarIcon [class^='j']:not(.gray)::after {
+	background: var(--md-primary);
 }
 
 /* Group header: title-medium name, count as a label, Add Agent as a text button */
