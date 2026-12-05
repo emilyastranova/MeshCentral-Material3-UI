@@ -1,0 +1,10 @@
+# Local preview of the theme pack: http://localhost:4430
+# Create a sign-in account first; see "Local preview" in README.md.
+services:
+  meshcentral:
+    image: ghcr.io/ylianst/meshcentral:1.3.2
+    ports: ["127.0.0.1:4430:4430"]
+    volumes:
+      - ./data:/opt/meshcentral/meshcentral-data
+      - ./config.json:/opt/meshcentral/meshcentral-data/config.json:ro
+      - ../theme-pack:/opt/meshcentral/meshcentral-data/theme-pack:ro

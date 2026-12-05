@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "cert": "localhost",
+    "port": 4430,
+    "aliasPort": 4430,
+    "redirPort": 0,
+    "tlsOffload": true,
+    "WANonly": true,
+    "selfUpdate": false
+  },
+  "domains": {
+    "": {
+      "title": "MeshCentral",
+      "title2": "Material 3 preview",
+      "newAccounts": false,
+      "siteStyle": 3,
+      "nightMode": 0,
+      "themePack": "Material3"
+    }
+  }
+}
