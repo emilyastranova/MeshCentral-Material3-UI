@@ -6,6 +6,22 @@ buttons, tonal surfaces and 28px dialogs, in light and dark.
 
 Built and tested against **MeshCentral 1.3.2**.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/devices-dark.png">
+  <img alt="Device grid in the Material 3 theme" src="docs/screenshots/devices-light.png">
+</picture>
+
+## Screenshots
+
+| Light | Dark |
+|---|---|
+| ![Sign-in, light](docs/screenshots/signin-light.png) | ![Sign-in, dark](docs/screenshots/signin-dark.png) |
+| ![Device list, light](docs/screenshots/list-light.png) | ![Device list, dark](docs/screenshots/list-dark.png) |
+| ![Device page, light](docs/screenshots/device-light.png) | ![Device page, dark](docs/screenshots/device-dark.png) |
+| ![My Account, light](docs/screenshots/account-light.png) | ![My Account, dark](docs/screenshots/account-dark.png) |
+
+Device names, users and addresses in the screenshots are made up.
+
 ## What it changes
 
 - **Shell:** a navigation rail with labelled destinations and an active pill,
@@ -33,6 +49,7 @@ theme-pack/Material3/public/
   styles/theme.css   all the styling (colour tokens at the top)
   scripts/theme.js   small DOM touches: rail labels, app mark, sign-in card
 dev/                 a local MeshCentral for previewing (Docker Compose)
+docs/screenshots/    images used in this README
 ```
 
 MeshCentral serves anything under a theme pack's `public/` folder in place of
