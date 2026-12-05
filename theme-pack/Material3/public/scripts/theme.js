@@ -135,10 +135,66 @@
 		document.body.classList.toggle('m3-sso-only', !!ssoOnly);
 	}
 
+	// ---- Panel heights -----------------------------------------------------
+	// MeshCentral sizes these panels in JS as calc(100vh - Npx), with N summed
+	// from the stock header, tab bar and footer heights. This theme's tabs and
+	// page titles are taller, so the panels ran under the fixed footer. After
+	// MeshCentral sets a height, add the theme's extra space.
+
+	var DEVICE_EXTRA = 58; // device pages: 48px tabs vs 24px, plus title spacing
+	var PAGE_EXTRA = 32;   // top-level pages: title and toolbar spacing
+	var PANEL_EXTRA = {
+		deskarea3x: DEVICE_EXTRA, termarea3x: DEVICE_EXTRA, termarea3xdiv: DEVICE_EXTRA,
+		p13filetable: DEVICE_EXTRA, p9filetable: DEVICE_EXTRA, p14iframe: DEVICE_EXTRA,
+		p15agentConsole: DEVICE_EXTRA + 4, p15agentConsoleText: DEVICE_EXTRA + 4,
+		xdevices: PAGE_EXTRA, xdevicesmap: PAGE_EXTRA, p3events: PAGE_EXTRA, p3users: PAGE_EXTRA,
+		p50groups: PAGE_EXTRA, p5filetable: PAGE_EXTRA, serverMainStats: PAGE_EXTRA
+	};
+	// Browsers may store it as either "calc(100vh - Npx)" or "calc(-Npx + 100vh)".
+	var CALC = /^calc\((?:100vh - (\d+)px|-(\d+)px \+ 100vh)\)$/;
+
+	function fitPanels() {
+		if (document.body.classList.contains('fulldesk')) return;
+		for (var id in PANEL_EXTRA) {
+			var el = document.getElementById(id);
+			if (!el) continue;
+			['height', 'maxHeight'].forEach(function (prop) {
+				var m = CALC.exec(el.style[prop] || '');
+				if (!m) return;
+				var cur = m[1] || m[2];
+				var key = 'm3' + prop;
+				if (el.dataset[key] === cur) return; // already adjusted
+				var n = parseInt(cur, 10) + PANEL_EXTRA[id];
+				el.style[prop] = 'calc(100vh - ' + n + 'px)';
+				el.dataset[key] = String(n);
+			});
+		}
+	}
+
+	// Run fitPanels after a MeshCentral global function that sets heights.
+	function wrapAfter(name) {
+		var fn = window[name];
+		if (typeof fn !== 'function' || fn.m3wrapped) return;
+		var wrapped = function () {
+			var r = fn.apply(this, arguments);
+			try { fitPanels(); } catch (e) { /* cosmetic only */ }
+			return r;
+		};
+		wrapped.m3wrapped = true;
+		window[name] = wrapped;
+	}
+
+	function decoratePanels() {
+		wrapAfter('adjustPanels');
+		wrapAfter('deskToggleFull');
+		fitPanels();
+	}
+
 	function run() {
 		try { decorateRail(); } catch (e) { /* cosmetic only */ }
 		try { decorateAppBar(); } catch (e) { /* cosmetic only */ }
 		try { decorateLogin(); } catch (e) { /* cosmetic only */ }
+		try { decoratePanels(); } catch (e) { /* cosmetic only */ }
 	}
 
 	if (document.body && document.body.classList.contains('login')) followSystemTheme();
