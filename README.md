@@ -6,6 +6,8 @@ buttons, tonal surfaces and 28px dialogs, in light and dark.
 
 Built and tested against **MeshCentral 1.3.2**.
 
+> Disclaimer: This is LLM-generated content. If that's not for you, totally get it.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/devices-dark.png">
   <img alt="Device grid in the Material 3 theme" src="docs/screenshots/devices-light.png">
