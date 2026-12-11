@@ -39,6 +39,11 @@ Device names, users and addresses in the screenshots are made up.
 - **Sign-in page:** a centred card with an app mark, outlined fields, a pill
   "Log In" button and labelled single sign-on buttons. It follows the OS
   light/dark setting.
+- **Your branding:** the domain's own images still show. `loginPicture` sits
+  above the sign-in card, `welcomePicture` with `welcomePictureFullScreen`
+  fills the page behind it, and `titlePicture` appears in the top app bar.
+  Pick images that read on both light and dark surfaces. Without
+  `welcomePictureFullScreen`, the welcome picture is hidden.
 - MeshCentral's Bootswatch theme switcher is hidden, since this theme replaces
   it. Night mode (Browser default / Light / Dark) still works.
 
